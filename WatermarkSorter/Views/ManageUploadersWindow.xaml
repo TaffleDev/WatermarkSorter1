@@ -1,0 +1,198 @@
+﻿<Window x:Class="WatermarkSorter.Views.ManageUploadersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Manage Uploaders"
+        Height="600"
+        Width="700"
+        Background="#1e1e1e"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <!-- Top bar with search and add button -->
+            <RowDefinition Height="45"/>
+            <!-- Uploader list -->
+            <RowDefinition Height="*"/>
+            <!-- Bottom close button -->
+            <RowDefinition Height="45"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP BAR -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Search box -->
+            <TextBox x:Name="SearchBox"
+                     Grid.Column="0"
+                     Background="#2d2d2d"
+                     Foreground="White"
+                     BorderBrush="#444444"
+                     Height="32"
+                     Padding="8,5"
+                     FontSize="13"
+                     Margin="0,0,8,0"
+                     VerticalAlignment="Center"
+                     TextChanged="Search_TextChanged"/>
+
+            <!-- Add new uploader button -->
+            <Button Grid.Column="1"
+                    Content="+ New Uploader"
+                    Height="32"
+                    Width="120"
+                    Background="#4ec9b0"
+                    Foreground="White"
+                    BorderBrush="Transparent"
+                    Cursor="Hand"
+                    Click="AddUploader_Click"/>
+        </Grid>
+
+        <!-- UPLOADER LIST -->
+        <Border Grid.Row="1"
+                Background="#2d2d2d"
+                CornerRadius="8"
+                Margin="0,8,0,8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="UploaderList"
+                              Background="Transparent">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#333333"
+                                    CornerRadius="4"
+                                    Margin="8,4,8,4"
+                                    Padding="12,8">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <!-- Uploader name row -->
+                                        <RowDefinition Height="Auto"/>
+                                        <!-- Folder path row -->
+                                        <RowDefinition Height="Auto"/>
+                                        <!-- Watermarks row -->
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Name + buttons row -->
+                                    <Grid Grid.Row="0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding Name}"
+                                                   Foreground="White"
+                                                   FontWeight="Bold"
+                                                   FontSize="14"
+                                                   VerticalAlignment="Center"/>
+
+                                        <Button Grid.Column="1"
+                                                Content="Merge"
+                                                Width="55"
+                                                Height="24"
+                                                Margin="4,0,4,0"
+                                                Background="#3d3d3d"
+                                                Foreground="#aaaaaa"
+                                                BorderBrush="#555555"
+                                                Cursor="Hand"
+                                                Tag="{Binding Name}"
+                                                Click="Merge_Click"/>
+
+                                        <Button Grid.Column="2"
+                                                Content="✕"
+                                                Width="24"
+                                                Height="24"
+                                                Background="#3d3d3d"
+                                                Foreground="#ff6b6b"
+                                                BorderBrush="#555555"
+                                                Cursor="Hand"
+                                                Tag="{Binding Name}"
+                                                Click="Delete_Click"/>
+                                    </Grid>
+
+                                    <!-- Folder path -->
+                                    <TextBlock Grid.Row="1"
+                                               Text="{Binding FolderPath}"
+                                               Foreground="#666666"
+                                               FontSize="11"
+                                               Margin="0,4,0,4"/>
+
+                                    <!-- Watermarks -->
+<StackPanel Grid.Row="2" Margin="0,6,0,0">
+    <Grid>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Watermarks: "
+                       Foreground="#888888"
+                       FontSize="11"/>
+            <TextBlock Text="{Binding Watermarks.Count}"
+                       Foreground="#4ec9b0"
+                       FontSize="11"
+                       FontWeight="Bold"/>
+        </StackPanel>
+        <Button Content="+ Add Watermark"
+                HorizontalAlignment="Right"
+                Height="22"
+                Padding="8,0"
+                Background="#3d3d3d"
+                Foreground="#4ec9b0"
+                BorderBrush="#555555"
+                Cursor="Hand"
+                Tag="{Binding Name}"
+                Click="AddWatermark_Click"/>
+    </Grid>
+
+    <!-- List of existing watermarks -->
+    <ItemsControl ItemsSource="{Binding Watermarks}"
+                  Margin="0,4,0,0">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Grid Margin="0,2,0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding}"
+                               Foreground="#cccccc"
+                               FontSize="11"
+                               VerticalAlignment="Center"
+                               Margin="8,0,0,0"/>
+                    <Button Grid.Column="1"
+                            Content="✕"
+                            Width="20"
+                            Height="20"
+                            Background="Transparent"
+                            Foreground="#ff6b6b"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Tag="{Binding}"
+                            Click="RemoveWatermark_Click"/>
+                </Grid>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</StackPanel>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- CLOSE BUTTON -->
+        <Button Grid.Row="2"
+                Content="Close"
+                Height="32"
+                Width="100"
+                HorizontalAlignment="Right"
+                Background="#3d3d3d"
+                Foreground="White"
+                BorderBrush="#555555"
+                Cursor="Hand"
+                Click="Close_Click"/>
+    </Grid>
+</Window>

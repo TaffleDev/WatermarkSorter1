@@ -1,0 +1,56 @@
+﻿<Window x:Class="WatermarkSorter.Views.AddWatermarkDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Watermark"
+        Height="180"
+        Width="400"
+        Background="#1e1e1e"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="20">
+
+        <!-- Instructions -->
+        <TextBlock x:Name="InstructionText"
+                   Foreground="#aaaaaa"
+                   FontSize="12"
+                   Margin="0,0,0,10"
+                   TextWrapping="Wrap"/>
+
+        <!-- Watermark input -->
+        <TextBox x:Name="WatermarkTextBox"
+                 Background="#2d2d2d"
+                 Foreground="White"
+                 BorderBrush="#555555"
+                 Height="30"
+                 Padding="8,5"
+                 FontSize="13"
+                 Margin="0,0,0,20"/>
+
+        <!-- Buttons -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0"
+                    Content="Cancel"
+                    Height="32"
+                    Margin="0,0,5,0"
+                    Background="#3d3d3d"
+                    Foreground="#aaaaaa"
+                    BorderBrush="#555555"
+                    Cursor="Hand"
+                    Click="Cancel_Click"/>
+            <Button Grid.Column="1"
+                    Content="Add"
+                    Height="32"
+                    Margin="5,0,0,0"
+                    Background="#4ec9b0"
+                    Foreground="White"
+                    BorderBrush="Transparent"
+                    Cursor="Hand"
+                    Click="Add_Click"/>
+        </Grid>
+    </StackPanel>
+</Window>
